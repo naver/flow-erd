@@ -1,0 +1,40 @@
+# @package _global_
+# Flow-ERD
+# Copyright (c) 2026 NAVER LABS Corp.
+# CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+defaults:
+  - self_forced_npfm
+  - _self_
+
+action: finetune
+
+data:
+  num_workers: 4
+  prefetch_factor: 1
+  test_batch_size: 8
+  train_batch_size: 48
+  train_epoch_sample_fraction: 0.5
+  val_batch_size: 14
+
+trainer:
+  check_val_every_n_epoch: 1
+  devices: 8
+  gradient_clip_val: 1.0
+  limit_val_batches: 0.1
+  max_epochs: 16
+  num_nodes: 1
+  precision: 32-true
+
+model:
+  model_config:
+    lr: 0.00001
+    self_forced:
+      cadence: 3
+      generated_estimator_lr: 0.00001
+      joint_zone_steps: 635
+      sampling:
+        backprop_last_k: 8
+      warmup_zone_steps: 635
+    val_open_loop: true

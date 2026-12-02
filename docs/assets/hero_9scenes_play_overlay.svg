@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Flow-ERD; Copyright (c) 2026 NAVER LABS Corp.; CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) -->
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"
+     viewBox="0 0 1920 1080">
+  <title>Translucent play button for the Flow-ERD video preview</title>
+  <!-- Empty circle interior preserves the underlying traffic scene. -->
+  <circle cx="960" cy="540" r="154" fill="none"
+          stroke="#ffffff" stroke-width="8" stroke-opacity="0.30"/>
+  <polygon points="910,468 1036,540 910,612"
+           fill="#ffffff" fill-opacity="0.20"
+           stroke="#ffffff" stroke-width="3" stroke-opacity="0.30"
+           stroke-linejoin="round"/>
+</svg>

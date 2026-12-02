@@ -1,0 +1,82 @@
+# Flow-ERD
+# Copyright (c) 2026 NAVER LABS Corp.
+# CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+_target_: src.models.smart_flow.SMARTFlow
+model_config:
+  # Continuous-control representation.
+  control_cyclist_no_slip_point_ratio: 0.0495847873
+  control_vehicle_no_slip_point_ratio: 0.2289518863
+  flow_window_steps: 20
+  sample_steps: 16
+  token_processor:
+    control_round_trip_max_position_error_m: 0.5
+    map_token_file: "map_tokens.pkl"
+    use_prefix_valid_future_loss_mask: true
+
+  # Encoder architecture consumed by SMARTFlowDecoder.
+  decoder:
+    a2a_radius: 60
+    dropout: 0.1
+    flow_dim: 96
+    flow_num_chunk_heads: 4
+    flow_num_chunk_layers: 2
+    head_dim: 16
+    hidden_dim: 128
+    hist_drop_prob: 0.1
+    num_agent_layers: 6
+    num_freq_bands: 32
+    num_future_steps: 80
+    num_heads: 8
+    num_historical_steps: 11
+    num_map_layers: 3
+    pl2a_radius: 30
+    pl2pl_radius: 10
+    time_span: 30
+
+  # Optimization and rollout sampling.
+  lr: 0.0005
+  lr_min_ratio: 0.01
+  lr_warmup_steps: 2
+  rollout_sampling:
+    noise_scale: 1.0
+
+  # Entropy-regularized distillation is enabled by the fine-tuning preset.
+  self_forced:
+    cadence: 1
+    ema_start_step: 50
+    ema_weight: 0.99
+    enabled: false
+    entropy_beta: 1.0
+    estimator_lr: null
+    generated_estimator_init_path: ""
+    generated_estimator_lr: null
+    initialize_aux_from_generator_on_fit_start: true
+    joint_zone_steps: 0
+    path_step_size: 0.05
+    sampling:
+      backprop_last_k: 16
+    use_ema: true
+    warmup_zone_steps: 0
+
+  # Submission identity remains empty until supplied by the user.
+  sim_agents_submission:
+    account_name: ""
+    affiliation: ""
+    authors: []
+    description: "Agent-type-aware flow matching with entropy-regularized distillation."
+    is_active: false
+    method_link: "https://github.com/naver/flow-erd"
+    method_name: "Flow-ERD"
+
+  # Deterministic validation and visualization controls.
+  n_rollout_closed_val: 32
+  n_vis_batch: 0
+  n_vis_rollout: 0
+  n_vis_scenario: 0
+  scorer_scene_num: 1792
+  val_open_loop: true
+  validation_seed: 4
+  vis_ghost_gt: false
+  wosac_distribution_type_scale: [22.3461620418, 4.5793447978, 18.5374388830]

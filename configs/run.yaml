@@ -1,0 +1,26 @@
+# @package _global_
+# Flow-ERD
+# Copyright (c) 2026 NAVER LABS Corp.
+# Derived from CAT-K (https://github.com/NVlabs/catk),
+# Copyright (c) NVIDIA CORPORATION & AFFILIATES.
+# NVIDIA Source Code License for CAT-K (licenses/NVIDIA_CATK_LICENSE):
+# research or evaluation purposes only.
+# SPDX-License-Identifier: LicenseRef-NVIDIA-Source-Code-License-CAT-K
+
+defaults:
+  - _self_
+  - {data: waymo}
+  - {model: smart_flow}
+  - {callbacks: default}
+  - {logger: wandb}
+  - {trainer: default}
+  - {paths: default}
+  - {hydra: default}
+  - {experiment: afm_pretrain}
+
+action: "fit"
+ckpt_path: null
+seed: 817
+submission: {description: null}
+task_name: "debug_open_source"
+train_log_dir: null

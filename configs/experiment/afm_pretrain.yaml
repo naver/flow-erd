@@ -1,0 +1,30 @@
+# @package _global_
+# Flow-ERD
+# Copyright (c) 2026 NAVER LABS Corp.
+# CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+# Canonical public AFM pretraining preset. The public launcher supplies the
+# validated single-node H100x8 execution topology.
+
+defaults:
+  - pre_bc_flow
+  - _self_
+
+model:
+  model_config:
+    lr: 6e-4
+    token_processor:
+      use_prefix_valid_future_loss_mask: false
+
+trainer:
+  devices: 8
+  num_nodes: 1
+  enable_progress_bar: true
+  accumulate_grad_batches: 1
+
+callbacks:
+  tqdm_progress_bar:
+    _target_: lightning.pytorch.callbacks.TQDMProgressBar
+    refresh_rate: 1
+    process_position: 0

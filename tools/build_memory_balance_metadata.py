@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+# Flow-ERD
+# Copyright (c) 2026 NAVER LABS Corp.
+# CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+"""Prebuild the train memory-balance metadata cache.
+
+This tool reads SMART cache pkl files and writes only the lightweight counts
+used by MemoryBalancedDistributedBatchSampler. It does not modify dataset cache
+files.
+"""
+
+from __future__ import annotations
+
+import argparse
+import shutil
+import sys
+import time
+from pathlib import Path
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from src.data.memory_balanced_batch_sampler import (  # noqa: E402
+    default_memory_metadata_cache_path,
+    load_or_build_memory_metadata,
+    memory_metadata_lock_path,
+)
+from src.data.dataset import is_cache_sample_path  # noqa: E402
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Build the metadata cache used by memory-balanced train batches."
+    )
+    parser.add_argument(
+        "--raw-dir",
+        required=True,
+        help="Directory containing train SMART cache pkl files, e.g. $CACHE_ROOT/training.",
+    )
+    parser.add_argument(
+        "--cache-path",
+        default=None,
+        help="Optional output path. By default it is derived from --raw-dir.",
+    )
+    parser.add_argument("--pattern", default="*.pkl")
+    parser.add_argument("--num-workers", type=int, default=8)
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help=(
+            "Remove an existing metadata cache and stale metadata lock before "
+            "rebuilding. Do not use while another metadata build is active."
+        ),
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    raw_dir = Path(args.raw_dir).expanduser()
+    if not raw_dir.is_dir():
+        raise NotADirectoryError(f"raw dir does not exist: {raw_dir}")
+    raw_paths = sorted(
+        str(path) for path in raw_dir.glob(args.pattern) if is_cache_sample_path(path)
+    )
+    if not raw_paths:
+        raise FileNotFoundError(f"no files matched {args.pattern!r} under {raw_dir}")
+    cache_path = (
+        Path(args.cache_path).expanduser()
+        if args.cache_path
+        else default_memory_metadata_cache_path(raw_paths)
+    )
+
+    if args.force:
+        lock_path = memory_metadata_lock_path(cache_path)
+        if cache_path.exists():
+            cache_path.unlink()
+        if lock_path.exists():
+            if lock_path.is_dir():
+                shutil.rmtree(lock_path)
+            else:
+                lock_path.unlink()
+
+    start_time = time.perf_counter()
+    metadata = load_or_build_memory_metadata(
+        raw_paths,
+        cache_path=str(cache_path),
+        num_workers=args.num_workers,
+        build_on_missing=True,
+    )
+    elapsed_sec = time.perf_counter() - start_time
+    print(
+        "memory-balance metadata ready: "
+        f"samples={len(metadata)} cache={cache_path} elapsed_sec={elapsed_sec:.2f}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

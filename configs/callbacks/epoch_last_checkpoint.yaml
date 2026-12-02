@@ -1,0 +1,12 @@
+# Flow-ERD
+# Copyright (c) 2026 NAVER LABS Corp.
+# CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+epoch_last_checkpoint:
+  _target_: src.callbacks.epoch_checkpoint.EpochLastCheckpointCallback
+  dirpath: ${paths.output_dir}/checkpoints
+  filename: epoch_last.ckpt
+  save_weights_only: false
+  upload_to_wandb: false
+  artifact_name: null

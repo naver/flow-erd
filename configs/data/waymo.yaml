@@ -1,0 +1,16 @@
+# Flow-ERD
+# Copyright (c) 2026 NAVER LABS Corp.
+# CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+_target_: "src.data.datamodule.MultiDataModule"
+num_workers: 4
+pin_memory: true
+persistent_workers: true
+prefetch_factor: null
+shuffle: true
+test_batch_size: 4
+train_batch_size: 4
+train_epoch_sample_fraction: 1.0
+train_include_validation: false
+val_batch_size: 4

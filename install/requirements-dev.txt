@@ -1,0 +1,4 @@
+pytest==8.3.3
+cffconvert==2.0.0
+ruff==0.15.21
+PyYAML==6.0.2 # MIT License: https://github.com/yaml/pyyaml/blob/main/LICENSE

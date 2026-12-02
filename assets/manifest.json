@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "name": "map_tokens",
+      "group": "tokens",
+      "default": true,
+      "destination": "src/tokens/map_tokens.pkl",
+      "url": "https://raw.githubusercontent.com/rainmaker22/SMART/0a312f3dca404b97d9e6a84a26839da9bed88956/smart/tokens/map_traj_token5.pkl",
+      "sha256": "efc4aa79d57cd60aba257bbb2cc2262e13043d545f5e02d9b483a5c1d1926d8a",
+      "size_bytes": 229605,
+      "source": "rainmaker22/SMART",
+      "license": "Apache-2.0; see licenses/SMART_LICENSE. Applicable Waymo dataset terms remain separate."
+    }
+  ]
+}

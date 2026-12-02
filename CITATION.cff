@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use Flow-ERD, please cite the paper below. The author-supplied BibTeX is in CITATION.bib."
+title: "Flow-ERD: Agent-type Aware Flow Matching with Entropy-Regularized Distillation for Diverse Traffic Simulation"
+type: software
+version: 1.0.0
+license-url: "https://github.com/naver/flow-erd/blob/main/NOTICE"
+authors:
+  - family-names: Hwang
+    given-names: Seulbin
+    affiliation: "NAVER LABS Corp."
+  - family-names: Om
+    given-names: Kiyoung
+    affiliation: "NAVER LABS Corp."
+  - family-names: Kim
+    given-names: Daejung
+    affiliation: "NAVER LABS Corp."
+  - family-names: Lee
+    given-names: Jinhan
+    affiliation: "NAVER LABS Corp."
+repository-code: "https://github.com/naver/flow-erd"
+preferred-citation:
+  type: generic
+  title: "Flow-ERD: Agent-type Aware Flow Matching with Entropy-Regularized Distillation for Diverse Traffic Simulation"
+  authors:
+    - family-names: Hwang
+      given-names: Seulbin
+    - family-names: Om
+      given-names: Kiyoung
+    - family-names: Kim
+      given-names: Daejung
+    - family-names: Lee
+      given-names: Jinhan
+  year: 2026
+  doi: "10.48550/arXiv.2607.06957"
+  url: "https://arxiv.org/abs/2607.06957"
+  identifiers:
+    - type: other
+      value: "arXiv:2607.06957"

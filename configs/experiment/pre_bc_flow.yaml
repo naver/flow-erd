@@ -1,0 +1,39 @@
+# @package _global_
+# Flow-ERD
+# Copyright (c) 2026 NAVER LABS Corp.
+# CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+defaults:
+  - override /model: smart_flow
+
+ckpt_path: null
+
+callbacks:
+  model_checkpoint:
+    mode: max
+    monitor: val_closed/sim_agents_2025/realism_meta_metric
+
+data:
+  num_workers: 4
+  prefetch_factor: 1
+  test_batch_size: 16
+  train_batch_size: 26
+  val_batch_size: 16
+
+trainer:
+  check_val_every_n_epoch: 32
+  gradient_clip_val: 1.0
+  limit_val_batches: 0.1
+  max_epochs: 64
+  precision: bf16-mixed
+
+model:
+  model_config:
+    lr: 0.0004
+    lr_min_ratio: 0.01
+    lr_warmup_steps: 4
+    n_rollout_closed_val: 32
+    n_vis_batch: 0
+    n_vis_rollout: 0
+    n_vis_scenario: 0

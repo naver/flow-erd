@@ -1,0 +1,13 @@
+**/__pycache__/
+**/*.pyc
+**/logs
+artifacts/
+.DS_Store
+.idea/
+.venv/
+.pytest_cache/
+.ruff_cache/
+checkpoints/
+/data/
+outputs/
+src/tokens/map_tokens.pkl

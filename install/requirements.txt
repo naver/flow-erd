@@ -1,0 +1,62 @@
+# Flow-ERD
+# Copyright (c) 2026 NAVER LABS Corp.
+# Derived from CAT-K (https://github.com/NVlabs/catk),
+# Copyright (c) NVIDIA CORPORATION & AFFILIATES.
+# NVIDIA Source Code License for CAT-K (licenses/NVIDIA_CATK_LICENSE):
+# research or evaluation purposes only.
+# SPDX-License-Identifier: LicenseRef-NVIDIA-Source-Code-License-CAT-K
+#
+# Pinned Python packages for the supported training and evaluation workflow.
+# The comment after each pin names that package's own upstream license. The
+# licenses of this project's code and of the third-party files it ships are
+# recorded in NOTICE and licenses/license_manifest.json, not here.
+
+# Deep-learning stack
+torch==2.4.1                          # BSD-3-Clause, https://github.com/pytorch/pytorch/blob/main/LICENSE
+torchvision==0.19.1                   # BSD-3-Clause, https://github.com/pytorch/vision/blob/main/LICENSE
+lightning==2.4.0                      # Apache-2.0, https://github.com/Lightning-AI/pytorch-lightning/blob/master/LICENSE
+pytorch-lightning==2.6.5              # Apache-2.0, https://github.com/Lightning-AI/pytorch-lightning/blob/master/LICENSE
+torchmetrics==1.4.1                   # Apache-2.0, https://github.com/Lightning-AI/torchmetrics/blob/master/LICENSE
+
+# Numerics and tabular data
+numpy==1.23.5                         # BSD-3-Clause, https://github.com/numpy/numpy/blob/main/LICENSE.txt
+scipy==1.15.3                         # BSD-3-Clause, https://github.com/scipy/scipy/blob/main/LICENSE.txt
+pandas==2.2.2                         # BSD-3-Clause, https://github.com/pandas-dev/pandas/blob/main/LICENSE
+scikit-learn==1.5.1                   # BSD-3-Clause, https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+tqdm==4.66.5                          # MPL-2.0 and MIT, https://github.com/tqdm/tqdm/blob/master/LICENCE
+
+# Rendering of rollout videos
+opencv-python-headless==4.10.0.84     # MIT, https://github.com/opencv/opencv-python/blob/master/LICENSE.txt
+
+# Waymo Open Motion Dataset readers and the official Sim Agents metric package
+tensorflow-cpu==2.12.0                # Apache-2.0, https://github.com/tensorflow/tensorflow/blob/master/LICENSE
+tensorflow-estimator==2.12.0          # Apache-2.0, https://github.com/tensorflow/estimator/blob/master/LICENSE
+tensorflow-io-gcs-filesystem==0.37.0  # Apache-2.0, https://github.com/tensorflow/io/blob/master/LICENSE
+tensorflow-probability==0.19.0        # Apache-2.0, https://github.com/tensorflow/probability/blob/main/LICENSE
+tensorboard==2.12.3                   # Apache-2.0, https://github.com/tensorflow/tensorboard/blob/master/LICENSE
+jax==0.4.30                           # Apache-2.0, https://github.com/jax-ml/jax/blob/main/LICENSE
+jaxlib==0.4.30                        # Apache-2.0, https://github.com/jax-ml/jax/blob/main/LICENSE
+ml-dtypes==0.5.4                      # Apache-2.0, https://github.com/jax-ml/ml_dtypes/blob/main/LICENSE
+
+# Configuration and experiment logging
+hydra-core==1.3.2                     # MIT, https://github.com/facebookresearch/hydra/blob/main/LICENSE
+hydra-colorlog==1.2.0                 # MIT, https://github.com/facebookresearch/hydra/blob/main/LICENSE
+wandb==0.17.9                         # MIT, https://github.com/wandb/wandb/blob/main/LICENSE
+rich==13.8.0                          # MIT, https://github.com/Textualize/rich/blob/master/LICENSE
+
+# Installed by install/Dockerfile and scripts/environment/setup.sh rather than
+# from this file, because they need a dedicated wheel index or must skip
+# dependency resolution:
+#   torch_geometric==2.8.0                 MIT, https://github.com/pyg-team/pytorch_geometric/blob/master/LICENSE
+#   torch_scatter==2.1.2                   MIT, https://github.com/rusty1s/pytorch_scatter/blob/master/LICENSE
+#   torch_cluster==1.6.3                   MIT, https://github.com/rusty1s/pytorch_cluster/blob/master/LICENSE
+#   waymo-open-dataset-tf-2-12-0==1.6.7    Apache-2.0, except the wdl_limited Sim Agents
+#                                          metrics: BSD-3-Clause plus licenses/WAYMO_WOSAC_PATENTS
+#
+# Provided by the base image or the operating system:
+#   CUDA toolkit 12.4.1   NVIDIA EULA, https://docs.nvidia.com/cuda/eula/index.html
+#   CPython 3.11.9        PSF License, https://docs.python.org/3.11/license.html
+#   ffmpeg                LGPL or GPL, https://ffmpeg.org/legal.html
+#
+# Use of WOMD itself is governed by the Waymo Dataset License Agreement for
+# Non-Commercial Use (licenses/WAYMO_DATASET_LICENSE).

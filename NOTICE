@@ -1,0 +1,159 @@
+Flow-ERD
+
+Copyright (c) 2026 NAVER LABS Corp.
+
+This repository uses file-scoped licensing. The complete, machine-checked file
+inventory is in licenses/license_manifest.json. Files assigned to Flow-ERD in
+that manifest are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)
+in LICENSE; the legal code is also kept verbatim in
+licenses/CC_BY_NC_SA_4.0_LICENSE. Third-party files retain the terms below and
+are not relicensed by NAVER LABS Corp.
+
+SMART
+-----
+Source: https://github.com/rainmaker22/SMART/tree/0a312f3dca404b97d9e6a84a26839da9bed88956
+Note: the five files below are SMART's Apache-2.0 code taken at the commit
+above, plus NAVER LABS Corp.'s modifications.
+NAVER LABS Corp. licenses its modifications to these five files under the same
+Apache License 2.0, so each file carries a single license. Four files listed
+under CAT-K below, src/data/map_preprocess.py, src/models/agent_encoder.py,
+src/models/flow_agent_decoder.py and src/models/smart_flow_decoder.py, also
+implement algorithms that derive from SMART and carry a SMART origin note.
+License: Apache License 2.0
+Terms: licenses/SMART_LICENSE
+Files:
+  src/common/weight_init.py
+  src/layers/__init__.py
+  src/layers/attention.py
+  src/layers/fourier.py
+  src/layers/mlp.py
+Downloaded asset:
+  src/tokens/map_tokens.pkl
+  Source: https://github.com/rainmaker22/SMART/blob/0a312f3dca404b97d9e6a84a26839da9bed88956/smart/tokens/map_traj_token5.pkl
+  SHA-256: efc4aa79d57cd60aba257bbb2cc2262e13043d545f5e02d9b483a5c1d1926d8a
+
+CAT-K
+-----
+Source: https://github.com/NVlabs/catk/tree/d23886761fc5b5628c5973148c40284452745745
+Copyright (c) NVIDIA CORPORATION & AFFILIATES.
+The files below are NAVER LABS Corp. code derived from CAT-K. They are
+distributed under the NVIDIA Source Code License for CAT-K, not under
+CC BY-NC-SA 4.0. Under Section 3.3 of that license, these files and any
+derivative works of them may be used only non-commercially, which means for
+research or evaluation purposes only. NAVER LABS Corp. retains copyright in
+its own contributions to these files under the same terms. Each file keeps
+the notice that CAT-K's corresponding file carries, without modification,
+under "Original CAT-K notice" in its header; the two install files and
+configs/run.yaml had no notice in CAT-K.
+License: NVIDIA Source Code License for CAT-K
+Terms: licenses/NVIDIA_CATK_LICENSE
+Files:
+  configs/run.yaml
+  install/Dockerfile
+  install/requirements.txt
+  src/common/rollout.py
+  src/data/datamodule.py
+  src/data/map_preprocess.py
+  src/data/preprocess_cli.py
+  src/entrypoints/run.py
+  src/metrics/sim_agents_metrics.py
+  src/metrics/sim_agents_submission.py
+  src/models/agent_encoder.py
+  src/models/flow_agent_decoder.py
+  src/models/map_decoder.py
+  src/models/smart_flow.py
+  src/models/smart_flow_decoder.py
+  src/tokens/flow_token_processor.py
+  src/tokens/token_processor.py
+  src/waymo/visualization.py
+  tests/test_token_processor_extrapolation.py
+
+lightning-hydra-template
+------------------------
+Source: https://github.com/ashleve/lightning-hydra-template
+Copyright (c) 2021 ashleve
+License: MIT License
+Terms: licenses/LIGHTNING_HYDRA_TEMPLATE_LICENSE (the MIT copyright and
+permission notice, reproduced from the "License" section of the project's
+README.md; the project keeps no separate LICENSE file)
+Note: the five NAVER-authored files below were adapted from the template's
+configs/hydra/default.yaml, src/utils/instantiators.py, src/utils/rich_utils.py,
+src/utils/logging_utils.py and src/utils/pylogger.py. Each carries an
+"Adapted from lightning-hydra-template" note under its NAVER header and stays
+in the flow-erd component of licenses/license_manifest.json: NAVER LABS Corp.'s
+modifications are licensed under CC BY-NC-SA 4.0, and the MIT notice above
+continues to apply to the portions that came from the template.
+Adapted files:
+  configs/hydra/default.yaml
+  src/config/instantiation.py
+  src/logging/config_tree.py
+  src/logging/hyperparameters.py
+  src/logging/ranked.py
+
+Waymo Sim Agents configuration files
+------------------------------------
+Source: https://github.com/waymo-research/waymo-open-dataset/tree/99a4cb3ff07e2fe06c2ce73da001f850f628e45a/src/waymo_open_dataset/wdl_limited/sim_agents_metrics
+License: BSD 3-Clause
+Terms: licenses/WAYMO_WOSAC_LICENSE
+Patent terms: licenses/WAYMO_WOSAC_PATENTS, as published by Waymo with the
+files below.
+Restriction: the limited patent grant applies only to Sim Agents Challenge
+evaluation on Waymo Open Dataset data in compliance with the Waymo Dataset
+License Agreement for Non-Commercial Use.
+Files:
+  licenses/WAYMO_WOSAC_PATENTS
+  src/metrics/challenge_2024_config.textproto
+  src/metrics/challenge_2025_sim_agents_config.textproto
+
+Metric definition attribution: src/metrics/wosac_scorer.py is a NAVER-authored
+PyTorch implementation of the Waymo Open Dataset Sim Agents Challenge metric and
+is licensed under CC BY-NC-SA 4.0 like the other NAVER-authored files. It copies
+no Waymo source line; the metric definition, its configuration files and the
+published reference values come from the Waymo source above. The official Waymo
+package remains an installed dependency used by tools/compare_fast_wosac_metric.py
+as an independent CPU validation oracle.
+
+Waymo data and model availability
+--------------------------------
+WOMD is not redistributed by this repository and remains subject to the Waymo
+Dataset License Agreement for Non-Commercial Use (March 2025). This code-only
+release provides no pretrained Flow-ERD checkpoints or model download URLs.
+Users obtain WOMD directly from Waymo and train their own models using the
+documented workflows. Model availability and dataset terms are documented in:
+  docs/MODEL_CARDS.md
+  licenses/WAYMO_DATASET_LICENSE
+The CC BY-NC-SA 4.0 license in LICENSE does not override the Waymo terms
+applicable to the dataset and WOMD-trained models.
+
+Attribution required by Section 1 of the Waymo Dataset License Agreement:
+This software was made using the Waymo Open Dataset, provided by Waymo LLC
+under the Waymo Dataset License Agreement for Non-Commercial Use, available at
+waymo.com/open/terms, and your access and use of such work are governed by the
+terms and conditions therein.
+
+Demo image
+----------
+The files below were made by the Flow-ERD authors and are licensed under
+CC BY-NC-SA 4.0. The preview image shows a Flow-ERD simulation on a Waymo
+Open Dataset scene; the SVG is the play-button overlay drawn for it.
+  docs/assets/hero_9scenes_0p5s_play.png
+  docs/assets/hero_9scenes_play_overlay.svg
+Attribution required by Section 1 of the Waymo Dataset License Agreement:
+This image was made using the Waymo Open Dataset, provided by Waymo LLC
+under the Waymo Dataset License Agreement for Non-Commercial Use, available at
+waymo.com/open/terms, and your access and use of such work are governed by the
+terms and conditions therein.
+
+Waymo logo
+----------
+The Waymo logo shown in README.md is a trademark of Waymo LLC. It is loaded
+from https://waymo.com/favicon.png only to identify the Waymo Open Sim Agents
+Challenge. It is not part of this repository and is not covered by any license
+in it. Flow-ERD is not affiliated with, sponsored by, or endorsed by Waymo LLC.
+
+Funding acknowledgment
+----------------------
+This research was supported by a grant (code RS-2023-00233952) from the R&D
+Program funded by the Ministry of Land, Infrastructure and Transport of the
+Korean government.

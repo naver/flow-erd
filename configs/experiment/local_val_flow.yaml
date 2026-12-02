@@ -1,0 +1,35 @@
+# @package _global_
+# Flow-ERD
+# Copyright (c) 2026 NAVER LABS Corp.
+# CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+defaults:
+  - override /model: smart_flow
+
+action: validate
+ckpt_path: YOUR_MODEL.ckpt
+
+data:
+  num_workers: 4
+  test_batch_size: 4
+  train_batch_size: 4
+  val_batch_size: 4
+
+model:
+  model_config:
+    n_rollout_closed_val: 32
+    n_vis_batch: 0
+    n_vis_rollout: 0
+    n_vis_scenario: 0
+    rollout_sampling:
+      noise_scale: 1.0
+    val_open_loop: true
+
+trainer:
+  check_val_every_n_epoch: 2
+  devices: 8
+  gradient_clip_val: 5.0
+  limit_val_batches: 60
+  num_nodes: 1
+  precision: bf16-mixed

@@ -1,0 +1,39 @@
+name: Star email notification
+on:
+  watch:
+    types: [started]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send email
+        shell: python
+        env:
+          ADDRESS: ${{ secrets.STAR_GMAIL_ADDRESS }}
+          PASSWORD: ${{ secrets.STAR_GMAIL_APP_PASSWORD }}
+        run: |
+          import json
+          import os
+          import smtplib
+          import ssl
+          from email.message import EmailMessage
+
+          address = os.environ['ADDRESS']
+          with open(os.environ['GITHUB_EVENT_PATH']) as event_file:
+              event = json.load(event_file)
+          repo = os.environ['GITHUB_REPOSITORY']
+          msg = EmailMessage()
+          msg['From'] = msg['To'] = address
+          if os.environ['GITHUB_EVENT_NAME'] == 'watch':
+              actor = event['sender']['login']
+              count = event['repository']['stargazers_count']
+              msg['Subject'] = f'[{repo}] New star from {actor} ({count} stars)'
+          else:
+              msg['Subject'] = f'[{repo}] Star notification test'
+          msg.set_content(f'https://github.com/{repo}/stargazers')
+          with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context(), timeout=30) as smtp:
+              smtp.login(address, os.environ['PASSWORD'])
+              smtp.send_message(msg)

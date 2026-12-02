@@ -1,0 +1,24 @@
+# Flow-ERD
+# Copyright (c) 2026 NAVER LABS Corp.
+# CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+defaults:
+  - model_checkpoint
+  - epoch_last_checkpoint
+  - model_summary
+  - learning_rate_monitor
+  - _self_
+
+model_summary:
+  max_depth: -1
+
+model_checkpoint:
+  auto_insert_metric_name: false
+  dirpath: "${paths.output_dir}/checkpoints"
+  filename: "epoch_{epoch:03d}"
+  save_last: link
+
+wandb_runtime_metrics:
+  _target_: src.callbacks.wandb_runtime.WandbRuntimeMetricsCallback
+  log_every_n_steps: 20

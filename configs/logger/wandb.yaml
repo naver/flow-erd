@@ -1,0 +1,20 @@
+# Flow-ERD
+# Copyright (c) 2026 NAVER LABS Corp.
+# CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+wandb:
+  _target_: lightning.pytorch.loggers.wandb.WandbLogger
+  anonymous: null
+  entity: null
+  group: ""
+  id: null
+  job_type: ""
+  log_model: false
+  name: ${task_name}
+  offline: true
+  prefix: ""
+  project: "Flow-ERD"
+  resume: "allow"
+  save_dir: ${paths.output_dir}
+  tags: []
